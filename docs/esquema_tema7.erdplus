@@ -1,0 +1,2641 @@
+{
+  "nodes": [
+    {
+      "id": "t_perfiles",
+      "type": "Table",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "label": "perfiles",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_perfiles_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_perfiles_nombre",
+            "name": "nombre",
+            "type": "VARCHAR",
+            "size": "30",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": true
+          },
+          {
+            "id": "c_perfiles_created",
+            "name": "created",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_perfiles_updated",
+            "name": "updated",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_carreras",
+      "type": "Table",
+      "position": {
+        "x": 0,
+        "y": 177
+      },
+      "data": {
+        "label": "carreras",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_carreras_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_carreras_nombre",
+            "name": "nombre",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": true
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_almacenes",
+      "type": "Table",
+      "position": {
+        "x": 0,
+        "y": 304
+      },
+      "data": {
+        "label": "almacenes",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_almacenes_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_almacenes_nombre",
+            "name": "nombre",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": true
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_categorias",
+      "type": "Table",
+      "position": {
+        "x": 0,
+        "y": 431
+      },
+      "data": {
+        "label": "categorias",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_categorias_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_categorias_nombre",
+            "name": "nombre",
+            "type": "VARCHAR",
+            "size": "40",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": true
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_cursos",
+      "type": "Table",
+      "position": {
+        "x": 0,
+        "y": 558
+      },
+      "data": {
+        "label": "cursos",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_cursos_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_cursos_nombre",
+            "name": "nombre",
+            "type": "VARCHAR",
+            "size": "100",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_cursos_docente",
+            "name": "docente",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_usuarios",
+      "type": "Table",
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "data": {
+        "label": "usuarios",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_usuarios_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_usuarios_correo",
+            "name": "correo",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": true
+          },
+          {
+            "id": "c_usuarios_password",
+            "name": "password",
+            "type": "VARCHAR",
+            "size": "200",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_usuarios_reset_token",
+            "name": "reset_token",
+            "type": "VARCHAR",
+            "size": "100",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_usuarios_reset_expira",
+            "name": "reset_expira",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_usuarios_estado",
+            "name": "estado",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 5,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_usuarios_perfil_id",
+            "name": "fk_perfiles",
+            "type": "None",
+            "position": 6,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_usuarios_perfil_id",
+              "sourceTableId": "t_perfiles",
+              "columns": [
+                {
+                  "id": "fk_c_perfiles_id",
+                  "name": "perfil_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c_usuarios_created",
+            "name": "created",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 7,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_usuarios_updated",
+            "name": "updated",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 8,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_estudiantes",
+      "type": "Table",
+      "position": {
+        "x": 380,
+        "y": 302
+      },
+      "data": {
+        "label": "estudiantes",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_estudiantes_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_estudiantes_nombres",
+            "name": "nombres",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_estudiantes_apellidos",
+            "name": "apellidos",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_estudiantes_codigo",
+            "name": "codigo",
+            "type": "VARCHAR",
+            "size": "8",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": true
+          },
+          {
+            "id": "c_estudiantes_celular",
+            "name": "celular",
+            "type": "VARCHAR",
+            "size": "9",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_estudiantes_ciclo",
+            "name": "ciclo",
+            "type": "INT",
+            "position": 5,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_estudiantes_deuda",
+            "name": "deuda",
+            "type": "Custom",
+            "size": "NUMERIC(10,2)",
+            "position": 6,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_estudiantes_carrera_id",
+            "name": "fk_carreras",
+            "type": "None",
+            "position": 7,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_estudiantes_carrera_id",
+              "sourceTableId": "t_carreras",
+              "columns": [
+                {
+                  "id": "fk_c_carreras_id",
+                  "name": "carrera_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_estudiantes_usuario_id",
+            "name": "fk_usuarios",
+            "type": "None",
+            "position": 8,
+            "isOptional": false,
+            "isUnique": true,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_estudiantes_usuario_id",
+              "sourceTableId": "t_usuarios",
+              "columns": [
+                {
+                  "id": "fk_c_usuarios_id",
+                  "name": "usuario_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c_estudiantes_created",
+            "name": "created",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 9,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_estudiantes_updated",
+            "name": "updated",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 10,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_encargados",
+      "type": "Table",
+      "position": {
+        "x": 380,
+        "y": 654
+      },
+      "data": {
+        "label": "encargados",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_encargados_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_encargados_nombres",
+            "name": "nombres",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_encargados_apellidos",
+            "name": "apellidos",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_encargados_anexo",
+            "name": "anexo",
+            "type": "VARCHAR",
+            "size": "4",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_encargados_almacen_id",
+            "name": "fk_almacenes",
+            "type": "None",
+            "position": 4,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_encargados_almacen_id",
+              "sourceTableId": "t_almacenes",
+              "columns": [
+                {
+                  "id": "fk_c_almacenes_id",
+                  "name": "almacen_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_encargados_usuario_id",
+            "name": "fk_usuarios",
+            "type": "None",
+            "position": 5,
+            "isOptional": false,
+            "isUnique": true,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_encargados_usuario_id",
+              "sourceTableId": "t_usuarios",
+              "columns": [
+                {
+                  "id": "fk_c_usuarios_id",
+                  "name": "usuario_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c_encargados_created",
+            "name": "created",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 6,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_encargados_updated",
+            "name": "updated",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 7,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_equipos",
+      "type": "Table",
+      "position": {
+        "x": 760,
+        "y": 0
+      },
+      "data": {
+        "label": "equipos",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_equipos_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_nombre",
+            "name": "nombre",
+            "type": "VARCHAR",
+            "size": "80",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_marca",
+            "name": "marca",
+            "type": "VARCHAR",
+            "size": "40",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_modelo",
+            "name": "modelo",
+            "type": "VARCHAR",
+            "size": "40",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_descripcion",
+            "name": "descripcion",
+            "type": "VARCHAR",
+            "size": "400",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_duracion_maxima",
+            "name": "duracion_maxima",
+            "type": "INT",
+            "position": 5,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_requiere_autorizacion",
+            "name": "requiere_autorizacion",
+            "type": "Custom",
+            "size": "BOOLEAN",
+            "position": 6,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_admite_renovacion",
+            "name": "admite_renovacion",
+            "type": "Custom",
+            "size": "BOOLEAN",
+            "position": 7,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_penalidad_dia",
+            "name": "penalidad_dia",
+            "type": "Custom",
+            "size": "NUMERIC(10,2)",
+            "position": 8,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_borrador",
+            "name": "borrador",
+            "type": "Custom",
+            "size": "BOOLEAN",
+            "position": 9,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_equipos_categoria_id",
+            "name": "fk_categorias",
+            "type": "None",
+            "position": 10,
+            "isOptional": true,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_equipos_categoria_id",
+              "sourceTableId": "t_categorias",
+              "columns": [
+                {
+                  "id": "fk_c_categorias_id",
+                  "name": "categoria_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_equipos_almacen_id",
+            "name": "fk_almacenes",
+            "type": "None",
+            "position": 11,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_equipos_almacen_id",
+              "sourceTableId": "t_almacenes",
+              "columns": [
+                {
+                  "id": "fk_c_almacenes_id",
+                  "name": "almacen_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c_equipos_created",
+            "name": "created",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 12,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_updated",
+            "name": "updated",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 13,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_equipos_fotos",
+      "type": "Table",
+      "position": {
+        "x": 760,
+        "y": 427
+      },
+      "data": {
+        "label": "equipos_fotos",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_equipos_fotos_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_fotos_url",
+            "name": "url",
+            "type": "VARCHAR",
+            "size": "255",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_equipos_fotos_orden",
+            "name": "orden",
+            "type": "INT",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_equipos_fotos_equipo_id",
+            "name": "fk_equipos",
+            "type": "None",
+            "position": 3,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_equipos_fotos_equipo_id",
+              "sourceTableId": "t_equipos",
+              "columns": [
+                {
+                  "id": "fk_c_equipos_id",
+                  "name": "equipo_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_accesorios",
+      "type": "Table",
+      "position": {
+        "x": 760,
+        "y": 604
+      },
+      "data": {
+        "label": "accesorios",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_accesorios_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_accesorios_nombre",
+            "name": "nombre",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_accesorios_equipo_id",
+            "name": "fk_equipos",
+            "type": "None",
+            "position": 2,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_accesorios_equipo_id",
+              "sourceTableId": "t_equipos",
+              "columns": [
+                {
+                  "id": "fk_c_equipos_id",
+                  "name": "equipo_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_unidades",
+      "type": "Table",
+      "position": {
+        "x": 760,
+        "y": 756
+      },
+      "data": {
+        "label": "unidades",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_unidades_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_unidades_codigo",
+            "name": "codigo",
+            "type": "VARCHAR",
+            "size": "12",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": true
+          },
+          {
+            "id": "c_unidades_ubicacion",
+            "name": "ubicacion",
+            "type": "VARCHAR",
+            "size": "80",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_unidades_observaciones",
+            "name": "observaciones",
+            "type": "VARCHAR",
+            "size": "200",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_unidades_estado",
+            "name": "estado",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_unidades_equipo_id",
+            "name": "fk_equipos",
+            "type": "None",
+            "position": 5,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_unidades_equipo_id",
+              "sourceTableId": "t_equipos",
+              "columns": [
+                {
+                  "id": "fk_c_equipos_id",
+                  "name": "equipo_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "c_unidades_created",
+            "name": "created",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 6,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_unidades_updated",
+            "name": "updated",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 7,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_historial_estados",
+      "type": "Table",
+      "position": {
+        "x": 760,
+        "y": 1033
+      },
+      "data": {
+        "label": "historial_estados",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_historial_estados_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_historial_estados_desde",
+            "name": "desde",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_historial_estados_hacia",
+            "name": "hacia",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_historial_estados_motivo",
+            "name": "motivo",
+            "type": "VARCHAR",
+            "size": "200",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_historial_estados_fecha",
+            "name": "fecha",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_historial_estados_unidad_id",
+            "name": "fk_unidades",
+            "type": "None",
+            "position": 5,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_historial_estados_unidad_id",
+              "sourceTableId": "t_unidades",
+              "columns": [
+                {
+                  "id": "fk_c_unidades_id",
+                  "name": "unidad_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_historial_estados_encargado_id",
+            "name": "fk_encargados",
+            "type": "None",
+            "position": 6,
+            "isOptional": true,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_historial_estados_encargado_id",
+              "sourceTableId": "t_encargados",
+              "columns": [
+                {
+                  "id": "fk_c_encargados_id",
+                  "name": "encargado_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_solicitudes",
+      "type": "Table",
+      "position": {
+        "x": 1140,
+        "y": 0
+      },
+      "data": {
+        "label": "solicitudes",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_solicitudes_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_solicitudes_codigo",
+            "name": "codigo",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": true
+          },
+          {
+            "id": "c_solicitudes_fecha_inicio",
+            "name": "fecha_inicio",
+            "type": "DATE",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_solicitudes_fecha_fin",
+            "name": "fecha_fin",
+            "type": "DATE",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_solicitudes_curso",
+            "name": "curso",
+            "type": "VARCHAR",
+            "size": "100",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_solicitudes_motivo",
+            "name": "motivo",
+            "type": "VARCHAR",
+            "size": "300",
+            "position": 5,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_solicitudes_estado",
+            "name": "estado",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 6,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_solicitudes_motivo_rechazo",
+            "name": "motivo_rechazo",
+            "type": "VARCHAR",
+            "size": "300",
+            "position": 7,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_solicitudes_fecha_solicitud",
+            "name": "fecha_solicitud",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 8,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_solicitudes_estudiante_id",
+            "name": "fk_estudiantes",
+            "type": "None",
+            "position": 9,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_solicitudes_estudiante_id",
+              "sourceTableId": "t_estudiantes",
+              "columns": [
+                {
+                  "id": "fk_c_estudiantes_id",
+                  "name": "estudiante_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_solicitudes_equipo_id",
+            "name": "fk_equipos",
+            "type": "None",
+            "position": 10,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_solicitudes_equipo_id",
+              "sourceTableId": "t_equipos",
+              "columns": [
+                {
+                  "id": "fk_c_equipos_id",
+                  "name": "equipo_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_solicitudes_unidad_id",
+            "name": "fk_unidades",
+            "type": "None",
+            "position": 11,
+            "isOptional": true,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_solicitudes_unidad_id",
+              "sourceTableId": "t_unidades",
+              "columns": [
+                {
+                  "id": "fk_c_unidades_id",
+                  "name": "unidad_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_prestamos",
+      "type": "Table",
+      "position": {
+        "x": 1520,
+        "y": 0
+      },
+      "data": {
+        "label": "prestamos",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_prestamos_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_codigo",
+            "name": "codigo",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": true
+          },
+          {
+            "id": "c_prestamos_curso",
+            "name": "curso",
+            "type": "VARCHAR",
+            "size": "100",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_docente",
+            "name": "docente",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_fecha_entrega",
+            "name": "fecha_entrega",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_fecha_vence",
+            "name": "fecha_vence",
+            "type": "DATE",
+            "position": 5,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_observaciones_entrega",
+            "name": "observaciones_entrega",
+            "type": "VARCHAR",
+            "size": "300",
+            "position": 6,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_fecha_devolucion",
+            "name": "fecha_devolucion",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 7,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_estado_retorno",
+            "name": "estado_retorno",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 8,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_observaciones_devolucion",
+            "name": "observaciones_devolucion",
+            "type": "VARCHAR",
+            "size": "300",
+            "position": 9,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_estado",
+            "name": "estado",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 10,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_retraso_dias",
+            "name": "retraso_dias",
+            "type": "INT",
+            "position": 11,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_penalidad",
+            "name": "penalidad",
+            "type": "Custom",
+            "size": "NUMERIC(10,2)",
+            "position": 12,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_penalidad_pagada",
+            "name": "penalidad_pagada",
+            "type": "Custom",
+            "size": "BOOLEAN",
+            "position": 13,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_prestamos_solicitud_id",
+            "name": "fk_solicitudes",
+            "type": "None",
+            "position": 14,
+            "isOptional": true,
+            "isUnique": true,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_prestamos_solicitud_id",
+              "sourceTableId": "t_solicitudes",
+              "columns": [
+                {
+                  "id": "fk_c_solicitudes_id",
+                  "name": "solicitud_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_prestamos_unidad_id",
+            "name": "fk_unidades",
+            "type": "None",
+            "position": 15,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_prestamos_unidad_id",
+              "sourceTableId": "t_unidades",
+              "columns": [
+                {
+                  "id": "fk_c_unidades_id",
+                  "name": "unidad_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_prestamos_estudiante_id",
+            "name": "fk_estudiantes",
+            "type": "None",
+            "position": 16,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_prestamos_estudiante_id",
+              "sourceTableId": "t_estudiantes",
+              "columns": [
+                {
+                  "id": "fk_c_estudiantes_id",
+                  "name": "estudiante_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_prestamos_encargado_id",
+            "name": "fk_encargados",
+            "type": "None",
+            "position": 17,
+            "isOptional": true,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_prestamos_encargado_id",
+              "sourceTableId": "t_encargados",
+              "columns": [
+                {
+                  "id": "fk_c_encargados_id",
+                  "name": "encargado_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_prestamos_accesorios",
+      "type": "Table",
+      "position": {
+        "x": 1140,
+        "y": 377
+      },
+      "data": {
+        "label": "prestamos_accesorios",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_prestamos_accesorios_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_accesorios_accesorio",
+            "name": "accesorio",
+            "type": "VARCHAR",
+            "size": "60",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_accesorios_entregado",
+            "name": "entregado",
+            "type": "Custom",
+            "size": "BOOLEAN",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_prestamos_accesorios_devuelto",
+            "name": "devuelto",
+            "type": "Custom",
+            "size": "BOOLEAN",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_prestamos_accesorios_prestamo_id",
+            "name": "fk_prestamos",
+            "type": "None",
+            "position": 4,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_prestamos_accesorios_prestamo_id",
+              "sourceTableId": "t_prestamos",
+              "columns": [
+                {
+                  "id": "fk_c_prestamos_id",
+                  "name": "prestamo_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_reservas",
+      "type": "Table",
+      "position": {
+        "x": 1900,
+        "y": 0
+      },
+      "data": {
+        "label": "reservas",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_reservas_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_reservas_desde",
+            "name": "desde",
+            "type": "DATE",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_reservas_hasta",
+            "name": "hasta",
+            "type": "DATE",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_reservas_estado",
+            "name": "estado",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_reservas_motivo",
+            "name": "motivo",
+            "type": "VARCHAR",
+            "size": "300",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_reservas_curso",
+            "name": "curso",
+            "type": "VARCHAR",
+            "size": "100",
+            "position": 5,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_reservas_creada_en",
+            "name": "creada_en",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 6,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_reservas_estudiante_id",
+            "name": "fk_estudiantes",
+            "type": "None",
+            "position": 7,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_reservas_estudiante_id",
+              "sourceTableId": "t_estudiantes",
+              "columns": [
+                {
+                  "id": "fk_c_estudiantes_id",
+                  "name": "estudiante_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_reservas_equipo_id",
+            "name": "fk_equipos",
+            "type": "None",
+            "position": 8,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_reservas_equipo_id",
+              "sourceTableId": "t_equipos",
+              "columns": [
+                {
+                  "id": "fk_c_equipos_id",
+                  "name": "equipo_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_reservas_solicitud_id",
+            "name": "fk_solicitudes",
+            "type": "None",
+            "position": 9,
+            "isOptional": true,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_reservas_solicitud_id",
+              "sourceTableId": "t_solicitudes",
+              "columns": [
+                {
+                  "id": "fk_c_solicitudes_id",
+                  "name": "solicitud_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_reservas_prestamo_id",
+            "name": "fk_prestamos",
+            "type": "None",
+            "position": 10,
+            "isOptional": true,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_reservas_prestamo_id",
+              "sourceTableId": "t_prestamos",
+              "columns": [
+                {
+                  "id": "fk_c_prestamos_id",
+                  "name": "prestamo_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_lista_espera",
+      "type": "Table",
+      "position": {
+        "x": 1900,
+        "y": 352
+      },
+      "data": {
+        "label": "lista_espera",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_lista_espera_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_lista_espera_desde",
+            "name": "desde",
+            "type": "DATE",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_lista_espera_hasta",
+            "name": "hasta",
+            "type": "DATE",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_lista_espera_orden",
+            "name": "orden",
+            "type": "INT",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_lista_espera_estado",
+            "name": "estado",
+            "type": "VARCHAR",
+            "size": "15",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_lista_espera_motivo_pausa",
+            "name": "motivo_pausa",
+            "type": "VARCHAR",
+            "size": "300",
+            "position": 5,
+            "isPrimaryKey": false,
+            "isOptional": true,
+            "isUnique": false
+          },
+          {
+            "id": "c_lista_espera_created",
+            "name": "created",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 6,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_lista_espera_estudiante_id",
+            "name": "fk_estudiantes",
+            "type": "None",
+            "position": 7,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_lista_espera_estudiante_id",
+              "sourceTableId": "t_estudiantes",
+              "columns": [
+                {
+                  "id": "fk_c_estudiantes_id",
+                  "name": "estudiante_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_lista_espera_equipo_id",
+            "name": "fk_equipos",
+            "type": "None",
+            "position": 8,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_lista_espera_equipo_id",
+              "sourceTableId": "t_equipos",
+              "columns": [
+                {
+                  "id": "fk_c_equipos_id",
+                  "name": "equipo_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_lista_espera_reserva_id",
+            "name": "fk_reservas",
+            "type": "None",
+            "position": 9,
+            "isOptional": true,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_lista_espera_reserva_id",
+              "sourceTableId": "t_reservas",
+              "columns": [
+                {
+                  "id": "fk_c_reservas_id",
+                  "name": "reserva_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    },
+    {
+      "id": "t_bloqueos",
+      "type": "Table",
+      "position": {
+        "x": 380,
+        "y": 931
+      },
+      "data": {
+        "label": "bloqueos",
+        "isConnectable": true,
+        "columns": [
+          {
+            "id": "c_bloqueos_id",
+            "name": "id",
+            "type": "Custom",
+            "size": "SERIAL",
+            "position": 0,
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_bloqueos_accion",
+            "name": "accion",
+            "type": "VARCHAR",
+            "size": "12",
+            "position": 1,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_bloqueos_motivo",
+            "name": "motivo",
+            "type": "VARCHAR",
+            "size": "100",
+            "position": 2,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_bloqueos_detalle",
+            "name": "detalle",
+            "type": "VARCHAR",
+            "size": "300",
+            "position": 3,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "c_bloqueos_fecha",
+            "name": "fecha",
+            "type": "Custom",
+            "size": "TIMESTAMP",
+            "position": 4,
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false
+          },
+          {
+            "id": "fk_g_bloqueos_estudiante_id",
+            "name": "fk_estudiantes",
+            "type": "None",
+            "position": 5,
+            "isOptional": false,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_bloqueos_estudiante_id",
+              "sourceTableId": "t_estudiantes",
+              "columns": [
+                {
+                  "id": "fk_c_estudiantes_id",
+                  "name": "estudiante_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          },
+          {
+            "id": "fk_g_bloqueos_encargado_id",
+            "name": "fk_encargados",
+            "type": "None",
+            "position": 6,
+            "isOptional": true,
+            "isUnique": false,
+            "isForeignKey": true,
+            "foreignKeyProps": {
+              "foreignKeyGroupId": "g_bloqueos_encargado_id",
+              "sourceTableId": "t_encargados",
+              "columns": [
+                {
+                  "id": "fk_c_encargados_id",
+                  "name": "encargado_id",
+                  "type": "INT"
+                }
+              ]
+            }
+          }
+        ],
+        "isSelected": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "t_perfiles->t_usuarios_g_usuarios_perfil_id",
+      "type": "Relational",
+      "source": "t_perfiles",
+      "targetHandle": "foreign-key-handle-g_usuarios_perfil_id",
+      "target": "t_usuarios",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_usuarios_perfil_id",
+          "sourceTableId": "t_perfiles",
+          "columns": [
+            {
+              "id": "fk_c_perfiles_id",
+              "name": "perfil_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_carreras->t_estudiantes_g_estudiantes_carrera_id",
+      "type": "Relational",
+      "source": "t_carreras",
+      "targetHandle": "foreign-key-handle-g_estudiantes_carrera_id",
+      "target": "t_estudiantes",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_estudiantes_carrera_id",
+          "sourceTableId": "t_carreras",
+          "columns": [
+            {
+              "id": "fk_c_carreras_id",
+              "name": "carrera_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_usuarios->t_estudiantes_g_estudiantes_usuario_id",
+      "type": "Relational",
+      "source": "t_usuarios",
+      "targetHandle": "foreign-key-handle-g_estudiantes_usuario_id",
+      "target": "t_estudiantes",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_estudiantes_usuario_id",
+          "sourceTableId": "t_usuarios",
+          "columns": [
+            {
+              "id": "fk_c_usuarios_id",
+              "name": "usuario_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_almacenes->t_encargados_g_encargados_almacen_id",
+      "type": "Relational",
+      "source": "t_almacenes",
+      "targetHandle": "foreign-key-handle-g_encargados_almacen_id",
+      "target": "t_encargados",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_encargados_almacen_id",
+          "sourceTableId": "t_almacenes",
+          "columns": [
+            {
+              "id": "fk_c_almacenes_id",
+              "name": "almacen_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_usuarios->t_encargados_g_encargados_usuario_id",
+      "type": "Relational",
+      "source": "t_usuarios",
+      "targetHandle": "foreign-key-handle-g_encargados_usuario_id",
+      "target": "t_encargados",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_encargados_usuario_id",
+          "sourceTableId": "t_usuarios",
+          "columns": [
+            {
+              "id": "fk_c_usuarios_id",
+              "name": "usuario_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_categorias->t_equipos_g_equipos_categoria_id",
+      "type": "Relational",
+      "source": "t_categorias",
+      "targetHandle": "foreign-key-handle-g_equipos_categoria_id",
+      "target": "t_equipos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_equipos_categoria_id",
+          "sourceTableId": "t_categorias",
+          "columns": [
+            {
+              "id": "fk_c_categorias_id",
+              "name": "categoria_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_almacenes->t_equipos_g_equipos_almacen_id",
+      "type": "Relational",
+      "source": "t_almacenes",
+      "targetHandle": "foreign-key-handle-g_equipos_almacen_id",
+      "target": "t_equipos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_equipos_almacen_id",
+          "sourceTableId": "t_almacenes",
+          "columns": [
+            {
+              "id": "fk_c_almacenes_id",
+              "name": "almacen_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_equipos->t_equipos_fotos_g_equipos_fotos_equipo_id",
+      "type": "Relational",
+      "source": "t_equipos",
+      "targetHandle": "foreign-key-handle-g_equipos_fotos_equipo_id",
+      "target": "t_equipos_fotos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_equipos_fotos_equipo_id",
+          "sourceTableId": "t_equipos",
+          "columns": [
+            {
+              "id": "fk_c_equipos_id",
+              "name": "equipo_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_equipos->t_accesorios_g_accesorios_equipo_id",
+      "type": "Relational",
+      "source": "t_equipos",
+      "targetHandle": "foreign-key-handle-g_accesorios_equipo_id",
+      "target": "t_accesorios",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_accesorios_equipo_id",
+          "sourceTableId": "t_equipos",
+          "columns": [
+            {
+              "id": "fk_c_equipos_id",
+              "name": "equipo_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_equipos->t_unidades_g_unidades_equipo_id",
+      "type": "Relational",
+      "source": "t_equipos",
+      "targetHandle": "foreign-key-handle-g_unidades_equipo_id",
+      "target": "t_unidades",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_unidades_equipo_id",
+          "sourceTableId": "t_equipos",
+          "columns": [
+            {
+              "id": "fk_c_equipos_id",
+              "name": "equipo_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_unidades->t_historial_estados_g_historial_estados_unidad_id",
+      "type": "Relational",
+      "source": "t_unidades",
+      "targetHandle": "foreign-key-handle-g_historial_estados_unidad_id",
+      "target": "t_historial_estados",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_historial_estados_unidad_id",
+          "sourceTableId": "t_unidades",
+          "columns": [
+            {
+              "id": "fk_c_unidades_id",
+              "name": "unidad_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_encargados->t_historial_estados_g_historial_estados_encargado_id",
+      "type": "Relational",
+      "source": "t_encargados",
+      "targetHandle": "foreign-key-handle-g_historial_estados_encargado_id",
+      "target": "t_historial_estados",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_historial_estados_encargado_id",
+          "sourceTableId": "t_encargados",
+          "columns": [
+            {
+              "id": "fk_c_encargados_id",
+              "name": "encargado_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_estudiantes->t_solicitudes_g_solicitudes_estudiante_id",
+      "type": "Relational",
+      "source": "t_estudiantes",
+      "targetHandle": "foreign-key-handle-g_solicitudes_estudiante_id",
+      "target": "t_solicitudes",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_solicitudes_estudiante_id",
+          "sourceTableId": "t_estudiantes",
+          "columns": [
+            {
+              "id": "fk_c_estudiantes_id",
+              "name": "estudiante_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_equipos->t_solicitudes_g_solicitudes_equipo_id",
+      "type": "Relational",
+      "source": "t_equipos",
+      "targetHandle": "foreign-key-handle-g_solicitudes_equipo_id",
+      "target": "t_solicitudes",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_solicitudes_equipo_id",
+          "sourceTableId": "t_equipos",
+          "columns": [
+            {
+              "id": "fk_c_equipos_id",
+              "name": "equipo_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_unidades->t_solicitudes_g_solicitudes_unidad_id",
+      "type": "Relational",
+      "source": "t_unidades",
+      "targetHandle": "foreign-key-handle-g_solicitudes_unidad_id",
+      "target": "t_solicitudes",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_solicitudes_unidad_id",
+          "sourceTableId": "t_unidades",
+          "columns": [
+            {
+              "id": "fk_c_unidades_id",
+              "name": "unidad_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_solicitudes->t_prestamos_g_prestamos_solicitud_id",
+      "type": "Relational",
+      "source": "t_solicitudes",
+      "targetHandle": "foreign-key-handle-g_prestamos_solicitud_id",
+      "target": "t_prestamos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_prestamos_solicitud_id",
+          "sourceTableId": "t_solicitudes",
+          "columns": [
+            {
+              "id": "fk_c_solicitudes_id",
+              "name": "solicitud_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_unidades->t_prestamos_g_prestamos_unidad_id",
+      "type": "Relational",
+      "source": "t_unidades",
+      "targetHandle": "foreign-key-handle-g_prestamos_unidad_id",
+      "target": "t_prestamos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_prestamos_unidad_id",
+          "sourceTableId": "t_unidades",
+          "columns": [
+            {
+              "id": "fk_c_unidades_id",
+              "name": "unidad_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_estudiantes->t_prestamos_g_prestamos_estudiante_id",
+      "type": "Relational",
+      "source": "t_estudiantes",
+      "targetHandle": "foreign-key-handle-g_prestamos_estudiante_id",
+      "target": "t_prestamos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_prestamos_estudiante_id",
+          "sourceTableId": "t_estudiantes",
+          "columns": [
+            {
+              "id": "fk_c_estudiantes_id",
+              "name": "estudiante_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_encargados->t_prestamos_g_prestamos_encargado_id",
+      "type": "Relational",
+      "source": "t_encargados",
+      "targetHandle": "foreign-key-handle-g_prestamos_encargado_id",
+      "target": "t_prestamos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_prestamos_encargado_id",
+          "sourceTableId": "t_encargados",
+          "columns": [
+            {
+              "id": "fk_c_encargados_id",
+              "name": "encargado_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_prestamos->t_prestamos_accesorios_g_prestamos_accesorios_prestamo_id",
+      "type": "Relational",
+      "source": "t_prestamos",
+      "targetHandle": "foreign-key-handle-g_prestamos_accesorios_prestamo_id",
+      "target": "t_prestamos_accesorios",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_prestamos_accesorios_prestamo_id",
+          "sourceTableId": "t_prestamos",
+          "columns": [
+            {
+              "id": "fk_c_prestamos_id",
+              "name": "prestamo_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_estudiantes->t_reservas_g_reservas_estudiante_id",
+      "type": "Relational",
+      "source": "t_estudiantes",
+      "targetHandle": "foreign-key-handle-g_reservas_estudiante_id",
+      "target": "t_reservas",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_reservas_estudiante_id",
+          "sourceTableId": "t_estudiantes",
+          "columns": [
+            {
+              "id": "fk_c_estudiantes_id",
+              "name": "estudiante_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_equipos->t_reservas_g_reservas_equipo_id",
+      "type": "Relational",
+      "source": "t_equipos",
+      "targetHandle": "foreign-key-handle-g_reservas_equipo_id",
+      "target": "t_reservas",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_reservas_equipo_id",
+          "sourceTableId": "t_equipos",
+          "columns": [
+            {
+              "id": "fk_c_equipos_id",
+              "name": "equipo_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_solicitudes->t_reservas_g_reservas_solicitud_id",
+      "type": "Relational",
+      "source": "t_solicitudes",
+      "targetHandle": "foreign-key-handle-g_reservas_solicitud_id",
+      "target": "t_reservas",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_reservas_solicitud_id",
+          "sourceTableId": "t_solicitudes",
+          "columns": [
+            {
+              "id": "fk_c_solicitudes_id",
+              "name": "solicitud_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_prestamos->t_reservas_g_reservas_prestamo_id",
+      "type": "Relational",
+      "source": "t_prestamos",
+      "targetHandle": "foreign-key-handle-g_reservas_prestamo_id",
+      "target": "t_reservas",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_reservas_prestamo_id",
+          "sourceTableId": "t_prestamos",
+          "columns": [
+            {
+              "id": "fk_c_prestamos_id",
+              "name": "prestamo_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_estudiantes->t_lista_espera_g_lista_espera_estudiante_id",
+      "type": "Relational",
+      "source": "t_estudiantes",
+      "targetHandle": "foreign-key-handle-g_lista_espera_estudiante_id",
+      "target": "t_lista_espera",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_lista_espera_estudiante_id",
+          "sourceTableId": "t_estudiantes",
+          "columns": [
+            {
+              "id": "fk_c_estudiantes_id",
+              "name": "estudiante_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_equipos->t_lista_espera_g_lista_espera_equipo_id",
+      "type": "Relational",
+      "source": "t_equipos",
+      "targetHandle": "foreign-key-handle-g_lista_espera_equipo_id",
+      "target": "t_lista_espera",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_lista_espera_equipo_id",
+          "sourceTableId": "t_equipos",
+          "columns": [
+            {
+              "id": "fk_c_equipos_id",
+              "name": "equipo_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_reservas->t_lista_espera_g_lista_espera_reserva_id",
+      "type": "Relational",
+      "source": "t_reservas",
+      "targetHandle": "foreign-key-handle-g_lista_espera_reserva_id",
+      "target": "t_lista_espera",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_lista_espera_reserva_id",
+          "sourceTableId": "t_reservas",
+          "columns": [
+            {
+              "id": "fk_c_reservas_id",
+              "name": "reserva_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_estudiantes->t_bloqueos_g_bloqueos_estudiante_id",
+      "type": "Relational",
+      "source": "t_estudiantes",
+      "targetHandle": "foreign-key-handle-g_bloqueos_estudiante_id",
+      "target": "t_bloqueos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_bloqueos_estudiante_id",
+          "sourceTableId": "t_estudiantes",
+          "columns": [
+            {
+              "id": "fk_c_estudiantes_id",
+              "name": "estudiante_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t_encargados->t_bloqueos_g_bloqueos_encargado_id",
+      "type": "Relational",
+      "source": "t_encargados",
+      "targetHandle": "foreign-key-handle-g_bloqueos_encargado_id",
+      "target": "t_bloqueos",
+      "markerStart": {
+        "type": "arrow"
+      },
+      "data": {
+        "foreignKeyProps": {
+          "foreignKeyGroupId": "g_bloqueos_encargado_id",
+          "sourceTableId": "t_encargados",
+          "columns": [
+            {
+              "id": "fk_c_encargados_id",
+              "name": "encargado_id",
+              "type": "INT"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "viewport": {
+    "x": 40,
+    "y": 40,
+    "zoom": 0.5
+  }
+}

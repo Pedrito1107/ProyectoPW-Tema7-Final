@@ -1,0 +1,287 @@
+@startuml
+' Tema 7 · Préstamo de equipos de laboratorio · esquema relacional
+' Mismo formato que el diagrama de la plantilla del curso.
+!define table(x) entity x << (T,#FFAAAA) >>
+!define primary_key(x) <b><color:red>x</color></b>
+!define foreign_key(x) <color:blue>x</color>
+
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam ranksep 80
+skinparam nodesep 60
+skinparam entityFontSize 10
+skinparam entityFontStyle bold
+skinparam entityBackgroundColor #FEFECE
+skinparam entityBorderColor #A80036
+
+' HU-1
+entity "perfiles" as perfiles {
+  * id : INT
+  --
+  nombre : VARCHAR(30) <<UQ>>
+  created : TIMESTAMP
+  updated : TIMESTAMP
+}
+
+' HU-1
+entity "carreras" as carreras {
+  * id : INT
+  --
+  nombre : VARCHAR(60) <<UQ>>
+}
+
+' HU-1 / HU-2
+entity "almacenes" as almacenes {
+  * id : INT
+  --
+  nombre : VARCHAR(60) <<UQ>>
+}
+
+' HU-2
+entity "categorias" as categorias {
+  * id : INT
+  --
+  nombre : VARCHAR(40) <<UQ>>
+}
+
+' HU-3
+entity "cursos" as cursos {
+  * id : INT
+  --
+  nombre : VARCHAR(100)
+  docente : VARCHAR(60)
+}
+
+' HU-1
+entity "usuarios" as usuarios {
+  * id : INT
+  --
+  correo : VARCHAR(60) <<UQ>>
+  password : VARCHAR(200)
+  reset_token : VARCHAR(100)
+  reset_expira : TIMESTAMP
+  estado : VARCHAR(15)
+  perfil_id : INT <<FK>>
+  created : TIMESTAMP
+  updated : TIMESTAMP
+}
+
+' HU-1
+entity "estudiantes" as estudiantes {
+  * id : INT
+  --
+  nombres : VARCHAR(60)
+  apellidos : VARCHAR(60)
+  codigo : VARCHAR(8) <<UQ>>
+  celular : VARCHAR(9)
+  ciclo : INT
+  deuda : NUMERIC(10,2)
+  carrera_id : INT <<FK>>
+  usuario_id : INT <<UQ>> <<FK>>
+  created : TIMESTAMP
+  updated : TIMESTAMP
+}
+
+' HU-1
+entity "encargados" as encargados {
+  * id : INT
+  --
+  nombres : VARCHAR(60)
+  apellidos : VARCHAR(60)
+  anexo : VARCHAR(4)
+  almacen_id : INT <<FK>>
+  usuario_id : INT <<UQ>> <<FK>>
+  created : TIMESTAMP
+  updated : TIMESTAMP
+}
+
+' HU-2
+entity "equipos" as equipos {
+  * id : INT
+  --
+  nombre : VARCHAR(80)
+  marca : VARCHAR(40)
+  modelo : VARCHAR(40)
+  descripcion : VARCHAR(400)
+  duracion_maxima : INT
+  requiere_autorizacion : BOOLEAN
+  admite_renovacion : BOOLEAN
+  penalidad_dia : NUMERIC(10,2)
+  borrador : BOOLEAN
+  categoria_id : INT <<FK>>
+  almacen_id : INT <<FK>>
+  created : TIMESTAMP
+  updated : TIMESTAMP
+}
+
+' HU-2
+entity "equipos_fotos" as equipos_fotos {
+  * id : INT
+  --
+  url : VARCHAR(255)
+  orden : INT
+  equipo_id : INT <<FK>>
+}
+
+' HU-2
+entity "accesorios" as accesorios {
+  * id : INT
+  --
+  nombre : VARCHAR(60)
+  equipo_id : INT <<FK>>
+}
+
+' HU-2
+entity "unidades" as unidades {
+  * id : INT
+  --
+  codigo : VARCHAR(12) <<UQ>>
+  ubicacion : VARCHAR(80)
+  observaciones : VARCHAR(200)
+  estado : VARCHAR(15)
+  equipo_id : INT <<FK>>
+  created : TIMESTAMP
+  updated : TIMESTAMP
+}
+
+' HU-2
+entity "historial_estados" as historial_estados {
+  * id : INT
+  --
+  desde : VARCHAR(15)
+  hacia : VARCHAR(15)
+  motivo : VARCHAR(200)
+  fecha : TIMESTAMP
+  unidad_id : INT <<FK>>
+  encargado_id : INT <<FK>>
+}
+
+' HU-3 / HU-4
+entity "solicitudes" as solicitudes {
+  * id : INT
+  --
+  codigo : VARCHAR(15) <<UQ>>
+  fecha_inicio : DATE
+  fecha_fin : DATE
+  curso : VARCHAR(100)
+  motivo : VARCHAR(300)
+  estado : VARCHAR(15)
+  motivo_rechazo : VARCHAR(300)
+  fecha_solicitud : TIMESTAMP
+  estudiante_id : INT <<FK>>
+  equipo_id : INT <<FK>>
+  unidad_id : INT <<FK>>
+}
+
+' HU-4 / HU-5
+entity "prestamos" as prestamos {
+  * id : INT
+  --
+  codigo : VARCHAR(15) <<UQ>>
+  curso : VARCHAR(100)
+  docente : VARCHAR(60)
+  fecha_entrega : TIMESTAMP
+  fecha_vence : DATE
+  observaciones_entrega : VARCHAR(300)
+  fecha_devolucion : TIMESTAMP
+  estado_retorno : VARCHAR(15)
+  observaciones_devolucion : VARCHAR(300)
+  estado : VARCHAR(15)
+  retraso_dias : INT
+  penalidad : NUMERIC(10,2)
+  penalidad_pagada : BOOLEAN
+  solicitud_id : INT <<UQ>> <<FK>>
+  unidad_id : INT <<FK>>
+  estudiante_id : INT <<FK>>
+  encargado_id : INT <<FK>>
+}
+
+' HU-4 / HU-5
+entity "prestamos_accesorios" as prestamos_accesorios {
+  * id : INT
+  --
+  accesorio : VARCHAR(60)
+  entregado : BOOLEAN
+  devuelto : BOOLEAN
+  prestamo_id : INT <<FK>>
+}
+
+' HU-6
+entity "reservas" as reservas {
+  * id : INT
+  --
+  desde : DATE
+  hasta : DATE
+  estado : VARCHAR(15)
+  motivo : VARCHAR(300)
+  curso : VARCHAR(100)
+  creada_en : TIMESTAMP
+  estudiante_id : INT <<FK>>
+  equipo_id : INT <<FK>>
+  solicitud_id : INT <<FK>>
+  prestamo_id : INT <<FK>>
+}
+
+' HU-6
+entity "lista_espera" as lista_espera {
+  * id : INT
+  --
+  desde : DATE
+  hasta : DATE
+  orden : INT
+  estado : VARCHAR(15)
+  motivo_pausa : VARCHAR(300)
+  created : TIMESTAMP
+  estudiante_id : INT <<FK>>
+  equipo_id : INT <<FK>>
+  reserva_id : INT <<FK>>
+}
+
+' HU-7
+entity "bloqueos" as bloqueos {
+  * id : INT
+  --
+  accion : VARCHAR(12)
+  motivo : VARCHAR(100)
+  detalle : VARCHAR(300)
+  fecha : TIMESTAMP
+  estudiante_id : INT <<FK>>
+  encargado_id : INT <<FK>>
+}
+
+' =========================
+' RELACIONES
+' =========================
+
+perfiles ||--o{ usuarios : "perfil_id"
+carreras ||--o{ estudiantes : "carrera_id"
+usuarios ||--o| estudiantes : "usuario_id"
+almacenes ||--o{ encargados : "almacen_id"
+usuarios ||--o| encargados : "usuario_id"
+categorias |o--o{ equipos : "categoria_id"
+almacenes ||--o{ equipos : "almacen_id"
+equipos ||--o{ equipos_fotos : "equipo_id"
+equipos ||--o{ accesorios : "equipo_id"
+equipos ||--o{ unidades : "equipo_id"
+unidades ||--o{ historial_estados : "unidad_id"
+encargados |o--o{ historial_estados : "encargado_id"
+estudiantes ||--o{ solicitudes : "estudiante_id"
+equipos ||--o{ solicitudes : "equipo_id"
+unidades |o--o{ solicitudes : "unidad_id"
+solicitudes |o--o| prestamos : "solicitud_id"
+unidades ||--o{ prestamos : "unidad_id"
+estudiantes ||--o{ prestamos : "estudiante_id"
+encargados |o--o{ prestamos : "encargado_id"
+prestamos ||--o{ prestamos_accesorios : "prestamo_id"
+estudiantes ||--o{ reservas : "estudiante_id"
+equipos ||--o{ reservas : "equipo_id"
+solicitudes |o--o{ reservas : "solicitud_id"
+prestamos |o--o{ reservas : "prestamo_id"
+estudiantes ||--o{ lista_espera : "estudiante_id"
+equipos ||--o{ lista_espera : "equipo_id"
+reservas |o--o{ lista_espera : "reserva_id"
+estudiantes ||--o{ bloqueos : "estudiante_id"
+encargados |o--o{ bloqueos : "encargado_id"
+
+@enduml
