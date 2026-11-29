@@ -6,6 +6,8 @@ node_modules/
 .env*
 !.env.example
 dist
+# El front compilado sí se sube: Vercel lo sirve tal cual (vercel.json)
+!public/dist/
 *.pdf
 uploads
 logs/*
