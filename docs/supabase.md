@@ -11,6 +11,7 @@ responden «La base de datos no está configurada» (503).
 |---|---|
 | `db/migrations/20261128120000_create_schema.sql` | Crea las 19 tablas con sus claves, restricciones (`CHECK`, `UNIQUE`) e índices. |
 | `db/migrations/2026112812xx00_fill_*.sql` | Los datos de prueba, en 6 migraciones como en la plantilla del profesor: `fill_catalogos`, `fill_usuarios` (contraseñas cifradas), `fill_inventario`, `fill_prestamos`, `fill_reservas` y `fill_bloqueos`. Se generan desde `src/data/seed.json` con `npm run db:seed-sql`. |
+| `db/migrations/20261129120000_create_sesiones.sql` | Tabla `sesiones`: las sesiones de inicio de sesión se guardan en la base (connect-pg-simple) para que en Vercel todas las instancias las compartan. |
 | `src/data/seed.json` | Datos semilla en JSON (los de la Entrega 1), fuente de los fills. |
 | `scripts/generar_seed_sql.js` | Convierte el seed en los fills. |
 | `db/migrations_old/` | Migraciones del ejemplo de fútbol de la plantilla (ya no se ejecutan). |

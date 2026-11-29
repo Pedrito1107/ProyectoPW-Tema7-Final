@@ -7,8 +7,11 @@ import { fileURLToPath } from 'url';
 import engine from 'ejs-mate';
 import dotenv from 'dotenv';
 import FileStore from 'session-file-store';
+import connectPgSimple from 'connect-pg-simple';
+import pg from 'pg';
 import fs from 'fs';
 import crypto from 'crypto';
+import { dbConfigurada } from './database.js';
 
 // Dos grupos de rutas, como en la plantilla del curso:
 //   website/ -> público general (sin sesión)
@@ -20,6 +23,7 @@ import { notFoundHandler, viewSession, requiereDb } from './middlewares.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const FileStoreSession = FileStore(session);
+const PgSession = connectPgSimple(session);
 
 dotenv.config();
 
@@ -80,8 +84,27 @@ export default function bootstrap(app) {
     }
   };
 
-  // En Vercel, usar store con path de /tmp
-  if (isVercel) {
+  // Con base de datos, las sesiones se guardan en la tabla `sesiones`
+  // (migración create_sesiones): en Vercel todas las instancias del servidor
+  // las comparten. Con archivos en /tmp cada instancia tenía las suyas y el
+  // usuario perdía la sesión al pasar de una a otra.
+  if (dbConfigurada) {
+    sessionConfig.store = new PgSession({
+      pool: new pg.Pool({
+        host: process.env.DB_HOST,
+        port: Number(process.env.DB_PORT) || 5432,
+        database: process.env.DB_NAME || 'postgres',
+        user: process.env.DB_USER,
+        password: process.env.DB_PASS,
+        ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+        max: 2
+      }),
+      tableName: 'sesiones',
+      createTableIfMissing: false,
+      ttl: 60 * 60 * 24 * 30,           // la más larga («Recordarme»: 30 días)
+      pruneSessionInterval: 60 * 60     // borra las vencidas cada hora
+    });
+  } else if (isVercel) {
     // Crear directorio temporal si no existe
     if (!fs.existsSync('/tmp/sessions')) {
       fs.mkdirSync('/tmp/sessions', { recursive: true });

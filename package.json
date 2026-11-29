@@ -22,6 +22,7 @@
     "db:dumpdata": "node -e \"const { execSync } = require('child_process'); require('dotenv').config(); execSync('pg_dump --dbname=' + process.env.DB + ' --file=db/dump_complete.sql --clean --if-exists --inserts', { stdio: 'inherit' });\""
   },
   "dependencies": {
+    "connect-pg-simple": "9.0.1",
     "dotenv": "^16.4.5",
     "ejs": "^3.1.9",
     "ejs-mate": "^4.0.0",
