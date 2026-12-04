@@ -5,7 +5,12 @@
 //   entrega, vence, devolucion, estado, retrasoDias, penalidad, penalidadPagada,
 //   accesoriosNoEntregados: [] }
 import { Prestamo, PrestamoAccesorio, Unidad } from '../models/index.js';
+import RepositoryBase from './RepositoryBase.js';
 import { aId, deId, fechaHora } from '../../configs/ids.js';
+
+// Un repositorio base por cada modelo que se consulta o modifica aquí
+const prestamoRepo = new RepositoryBase(Prestamo);
+const prestamoAccesorioRepo = new RepositoryBase(PrestamoAccesorio);
 
 const INCLUIR = [
   { model: Unidad, as: 'unidad', attributes: ['equipo_id', 'codigo'] },
@@ -42,18 +47,18 @@ export async function listar({ usuarioId, estado } = {}) {
   const where = {};
   if (usuarioId) where.estudiante_id = deId(usuarioId);
   if (estado) where.estado = estado;
-  const filas = await Prestamo.findAll({ where, include: INCLUIR, order: [['fecha_entrega', 'ASC']] });
+  const filas = await prestamoRepo.findAll({ where, include: INCLUIR, order: [['fecha_entrega', 'ASC']] });
   return filas.map(aPrestamo);
 }
 
 export async function buscarPorCodigo(codigo, t) {
-  return aPrestamo(await Prestamo.findOne({ where: { codigo }, include: INCLUIR, transaction: t }));
+  return aPrestamo(await prestamoRepo.findOne({ where: { codigo }, include: INCLUIR, transaction: t }));
 }
 
 // datos = { codigo, solicitudId, unidadId, usuarioId, encargadoId, curso,
 //   docente, entrega, vence, observaciones, accesorios: [{ nombre, entregado }] }
 export async function crear(datos, t) {
-  const p = await Prestamo.create({
+  const p = await prestamoRepo.create({
     codigo: datos.codigo,
     solicitud_id: datos.solicitudId,
     unidad_id: deId(datos.unidadId),
@@ -67,7 +72,7 @@ export async function crear(datos, t) {
     estado: 'entregada'
   }, { transaction: t });
   if (datos.accesorios.length) {
-    await PrestamoAccesorio.bulkCreate(
+    await prestamoAccesorioRepo.bulkCreate(
       datos.accesorios.map((a) => ({ prestamo_id: p.id, accesorio: a.nombre, entregado: a.entregado })),
       { transaction: t }
     );
@@ -78,7 +83,7 @@ export async function crear(datos, t) {
 // datos = { devolucion, estadoRetorno, observaciones, retrasoDias, penalidad,
 //   devueltos: ['Cable USB', …] (los accesorios entregados que volvieron) }
 export async function registrarDevolucion(codigo, datos, t) {
-  const p = await Prestamo.findOne({ where: { codigo }, include: INCLUIR, transaction: t });
+  const p = await prestamoRepo.findOne({ where: { codigo }, include: INCLUIR, transaction: t });
   await p.update({
     estado: 'devuelta',
     fecha_devolucion: datos.devolucion,
@@ -96,12 +101,12 @@ export async function registrarDevolucion(codigo, datos, t) {
 }
 
 export async function renovar(codigo, nuevoVence) {
-  await Prestamo.update({ fecha_vence: nuevoVence }, { where: { codigo } });
+  await prestamoRepo.update({ fecha_vence: nuevoVence }, { where: { codigo } });
 }
 
 // Marca como pagadas las penalidades pendientes del estudiante
 export async function marcarPenalidadesPagadas(usuarioId, t) {
-  await Prestamo.update(
+  await prestamoRepo.update(
     { penalidad_pagada: true },
     { where: { estudiante_id: deId(usuarioId), penalidad_pagada: false }, transaction: t }
   );

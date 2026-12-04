@@ -5,7 +5,16 @@
 import {
   Usuario, Perfil, Estudiante, Encargado, Carrera, Almacen
 } from '../models/index.js';
+import RepositoryBase from './RepositoryBase.js';
 import { aId, deId } from '../../configs/ids.js';
+
+// Un repositorio base por cada modelo que se consulta o modifica aquí
+const almacenRepo = new RepositoryBase(Almacen);
+const carreraRepo = new RepositoryBase(Carrera);
+const encargadoRepo = new RepositoryBase(Encargado);
+const estudianteRepo = new RepositoryBase(Estudiante);
+const perfilRepo = new RepositoryBase(Perfil);
+const usuarioRepo = new RepositoryBase(Usuario);
 
 const INCLUIR = [
   { model: Perfil, as: 'perfil' },
@@ -43,21 +52,21 @@ export function aUsuario(u) {
 // ---------- Lecturas ----------
 
 export async function buscarPorId(id) {
-  return aUsuario(await Usuario.findByPk(deId(id), { include: INCLUIR }));
+  return aUsuario(await usuarioRepo.findById(deId(id), { include: INCLUIR }));
 }
 
 // Con la contraseña cifrada: solo para el login y el cambio de contraseña
 export async function buscarConPassword(correo) {
-  const u = await Usuario.findOne({ where: { correo }, include: INCLUIR });
+  const u = await usuarioRepo.findOne({ where: { correo }, include: INCLUIR });
   return u ? { usuario: aUsuario(u), password: u.password } : null;
 }
 
 export async function existeCorreo(correo) {
-  return (await Usuario.count({ where: { correo } })) > 0;
+  return (await usuarioRepo.count({ where: { correo } })) > 0;
 }
 
 export async function listarEstudiantes() {
-  const filas = await Usuario.findAll({
+  const filas = await usuarioRepo.findAll({
     include: [
       { model: Perfil, as: 'perfil', where: { nombre: 'estudiante' } },
       { model: Estudiante, as: 'estudiante', required: true, include: [{ model: Carrera, as: 'carrera' }] }
@@ -69,7 +78,7 @@ export async function listarEstudiantes() {
 
 // Nombre corto de los encargados ("Elena Rivas") por id de encargado
 export async function nombresEncargados() {
-  const filas = await Encargado.findAll({ attributes: ['id', 'nombres', 'apellidos'] });
+  const filas = await encargadoRepo.findAll({ attributes: ['id', 'nombres', 'apellidos'] });
   return Object.fromEntries(filas.map((m) => [m.id, m.nombres.split(' ')[0] + ' ' + m.apellidos.split(' ')[0]]));
 }
 
@@ -79,8 +88,8 @@ export async function nombresEncargados() {
 //            carrera, ciclo  (estudiante) | almacen, anexo (encargado) }
 // El estudiante o encargado se guarda con el mismo id que su usuario.
 export async function crear(cuenta, t) {
-  const perfil = await Perfil.findOne({ where: { nombre: cuenta.rol }, transaction: t });
-  const u = await Usuario.create({
+  const perfil = await perfilRepo.findOne({ where: { nombre: cuenta.rol }, transaction: t });
+  const u = await usuarioRepo.create({
     correo: cuenta.correo,
     password: cuenta.passwordCifrada,
     estado: cuenta.estado,
@@ -88,8 +97,8 @@ export async function crear(cuenta, t) {
   }, { transaction: t });
 
   if (cuenta.rol === 'estudiante') {
-    const [carrera] = await Carrera.findOrCreate({ where: { nombre: cuenta.carrera }, transaction: t });
-    await Estudiante.create({
+    const [carrera] = await carreraRepo.findOrCreate({ where: { nombre: cuenta.carrera }, transaction: t });
+    await estudianteRepo.create({
       id: u.id,
       nombres: cuenta.nombres,
       apellidos: cuenta.apellidos,
@@ -98,8 +107,8 @@ export async function crear(cuenta, t) {
       usuario_id: u.id
     }, { transaction: t });
   } else {
-    const [almacen] = await Almacen.findOrCreate({ where: { nombre: cuenta.almacen }, transaction: t });
-    await Encargado.create({
+    const [almacen] = await almacenRepo.findOrCreate({ where: { nombre: cuenta.almacen }, transaction: t });
+    await encargadoRepo.create({
       id: u.id,
       nombres: cuenta.nombres,
       apellidos: cuenta.apellidos,
@@ -114,9 +123,9 @@ export async function crear(cuenta, t) {
 // Datos editables de "Mi cuenta" (el correo no se edita)
 export async function actualizarPerfil(id, datos, t) {
   const n = deId(id);
-  const u = await Usuario.findByPk(n, { include: INCLUIR, transaction: t });
+  const u = await usuarioRepo.findById(n, { include: INCLUIR, transaction: t });
   if (u.estudiante) {
-    const [carrera] = await Carrera.findOrCreate({ where: { nombre: datos.carrera }, transaction: t });
+    const [carrera] = await carreraRepo.findOrCreate({ where: { nombre: datos.carrera }, transaction: t });
     await u.estudiante.update({
       nombres: datos.nombres,
       apellidos: datos.apellidos,
@@ -135,26 +144,26 @@ export async function actualizarPerfil(id, datos, t) {
 }
 
 export async function actualizarPassword(id, passwordCifrada) {
-  await Usuario.update(
+  await usuarioRepo.update(
     { password: passwordCifrada, reset_token: null, reset_expira: null },
     { where: { id: deId(id) } }
   );
 }
 
 export async function guardarResetToken(id, token, expira) {
-  await Usuario.update({ reset_token: token, reset_expira: expira }, { where: { id: deId(id) } });
+  await usuarioRepo.update({ reset_token: token, reset_expira: expira }, { where: { id: deId(id) } });
 }
 
 export async function buscarPorResetToken(token) {
-  const u = await Usuario.findOne({ where: { reset_token: token } });
+  const u = await usuarioRepo.findOne({ where: { reset_token: token } });
   return u ? { id: aId('u', u.id), expira: u.reset_expira } : null;
 }
 
 export async function cambiarEstado(id, estado, t) {
-  await Usuario.update({ estado }, { where: { id: deId(id) }, transaction: t });
+  await usuarioRepo.update({ estado }, { where: { id: deId(id) }, transaction: t });
 }
 
 // Deuda del estudiante (HU-5 la aumenta con las penalidades y la baja con los pagos)
 export async function cambiarDeuda(id, deuda, t) {
-  await Estudiante.update({ deuda }, { where: { id: deId(id) }, transaction: t });
+  await estudianteRepo.update({ deuda }, { where: { id: deId(id) }, transaction: t });
 }

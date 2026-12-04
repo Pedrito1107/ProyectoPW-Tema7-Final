@@ -3,7 +3,13 @@
 // Formato del seed: { id: 'n30', equipoId: 'e8', codigo, ubicacion,
 //   observaciones, estado, prestamoVigente: 'PRE-2026-0291' | null }
 import { Unidad, HistorialEstado, Prestamo } from '../models/index.js';
+import RepositoryBase from './RepositoryBase.js';
 import { aId, deId, fechaHora } from '../../configs/ids.js';
+
+// Un repositorio base por cada modelo que se consulta o modifica aquí
+const historialEstadoRepo = new RepositoryBase(HistorialEstado);
+const prestamoRepo = new RepositoryBase(Prestamo);
+const unidadRepo = new RepositoryBase(Unidad);
 
 // prestamoVigente se calcula: el préstamo entregado (sin devolver) de la unidad
 export function aUnidad(n, vigentes = {}) {
@@ -20,14 +26,14 @@ export function aUnidad(n, vigentes = {}) {
 }
 
 async function prestamosVigentes(where = {}) {
-  const filas = await Prestamo.findAll({ where: { estado: 'entregada', ...where }, attributes: ['unidad_id', 'codigo'] });
+  const filas = await prestamoRepo.findAll({ where: { estado: 'entregada', ...where }, attributes: ['unidad_id', 'codigo'] });
   return Object.fromEntries(filas.map((p) => [p.unidad_id, p.codigo]));
 }
 
 export async function listar(equipoId = null) {
   const where = equipoId ? { equipo_id: deId(equipoId) } : {};
   const [filas, vigentes] = await Promise.all([
-    Unidad.findAll({ where, order: [['id', 'ASC']] }),
+    unidadRepo.findAll({ where, order: [['id', 'ASC']] }),
     prestamosVigentes()
   ]);
   return filas.map((n) => aUnidad(n, vigentes));
@@ -36,21 +42,21 @@ export async function listar(equipoId = null) {
 export async function buscarPorId(id, t) {
   const n = deId(id);
   if (!n) return null;
-  const u = await Unidad.findByPk(n, { transaction: t });
+  const u = await unidadRepo.findById(n, { transaction: t });
   return u ? aUnidad(u, await prestamosVigentes({ unidad_id: n })) : null;
 }
 
 export async function buscarPorCodigo(codigo) {
-  const u = await Unidad.findOne({ where: { codigo } });
+  const u = await unidadRepo.findOne({ where: { codigo } });
   return u ? aUnidad(u, await prestamosVigentes({ unidad_id: u.id })) : null;
 }
 
 export async function existeCodigo(codigo) {
-  return (await Unidad.count({ where: { codigo } })) > 0;
+  return (await unidadRepo.count({ where: { codigo } })) > 0;
 }
 
 export async function crear(equipoId, { codigo, ubicacion, observaciones }) {
-  const u = await Unidad.create({
+  const u = await unidadRepo.create({
     equipo_id: deId(equipoId),
     codigo,
     ubicacion,
@@ -61,16 +67,16 @@ export async function crear(equipoId, { codigo, ubicacion, observaciones }) {
 }
 
 export async function actualizar(id, { ubicacion, observaciones }) {
-  await Unidad.update({ ubicacion, observaciones: observaciones || null }, { where: { id: deId(id) } });
+  await unidadRepo.update({ ubicacion, observaciones: observaciones || null }, { where: { id: deId(id) } });
   return buscarPorId(id);
 }
 
 // Cambia el estado y, si se indica, deja el registro en el historial
 // (historial = { desde, hacia, motivo, fecha, encargadoId })
 export async function cambiarEstado(id, estado, historial, t) {
-  await Unidad.update({ estado }, { where: { id: deId(id) }, transaction: t });
+  await unidadRepo.update({ estado }, { where: { id: deId(id) }, transaction: t });
   if (historial) {
-    await HistorialEstado.create({
+    await historialEstadoRepo.create({
       unidad_id: deId(id),
       desde: historial.desde,
       hacia: historial.hacia,
@@ -83,7 +89,7 @@ export async function cambiarEstado(id, estado, historial, t) {
 
 // Historial de las unidades indicadas; `nombres` = { idEncargado: 'Elena Rivas' }
 export async function historialDe(unidadIds, nombres = {}) {
-  const filas = await HistorialEstado.findAll({
+  const filas = await historialEstadoRepo.findAll({
     where: { unidad_id: unidadIds.map(deId) },
     order: [['fecha', 'DESC']]
   });

@@ -5,7 +5,15 @@
 import {
   Equipo, EquipoFoto, Accesorio, Categoria, Almacen
 } from '../models/index.js';
+import RepositoryBase from './RepositoryBase.js';
 import { aId, deId } from '../../configs/ids.js';
+
+// Un repositorio base por cada modelo que se consulta o modifica aquí
+const accesorioRepo = new RepositoryBase(Accesorio);
+const almacenRepo = new RepositoryBase(Almacen);
+const categoriaRepo = new RepositoryBase(Categoria);
+const equipoRepo = new RepositoryBase(Equipo);
+const equipoFotoRepo = new RepositoryBase(EquipoFoto);
 
 const INCLUIR = [
   { model: Categoria, as: 'categoria' },
@@ -37,18 +45,18 @@ export function aEquipo(e) {
 }
 
 export async function listar() {
-  const filas = await Equipo.findAll({ include: INCLUIR, order: [['id', 'ASC']] });
+  const filas = await equipoRepo.findAll({ include: INCLUIR, order: [['id', 'ASC']] });
   return filas.map(aEquipo);
 }
 
 export async function buscarPorId(id) {
   const n = deId(id);
-  return n ? aEquipo(await Equipo.findByPk(n, { include: INCLUIR })) : null;
+  return n ? aEquipo(await equipoRepo.findById(n, { include: INCLUIR })) : null;
 }
 
 // ¿Otro equipo con la misma marca y modelo? (sin distinguir mayúsculas)
 export async function existeMarcaModelo(marca, modelo, excluirId = null) {
-  const filas = await Equipo.findAll({ attributes: ['id', 'marca', 'modelo'] });
+  const filas = await equipoRepo.findAll({ attributes: ['id', 'marca', 'modelo'] });
   return filas.some((e) =>
     e.id !== deId(excluirId) && e.marca && e.modelo &&
     e.marca.toLowerCase() === marca.toLowerCase() &&
@@ -58,30 +66,30 @@ export async function existeMarcaModelo(marca, modelo, excluirId = null) {
 // Un borrador puede no tener categoría todavía
 async function idCategoria(nombre, t) {
   if (!nombre) return null;
-  const [c] = await Categoria.findOrCreate({ where: { nombre }, transaction: t });
+  const [c] = await categoriaRepo.findOrCreate({ where: { nombre }, transaction: t });
   return c.id;
 }
 
 async function idAlmacen(nombre, t) {
-  const [a] = await Almacen.findOrCreate({ where: { nombre }, transaction: t });
+  const [a] = await almacenRepo.findOrCreate({ where: { nombre }, transaction: t });
   return a.id;
 }
 
 // Reemplaza las fotos y los accesorios del equipo por los de la lista
 async function guardarListas(equipoId, { fotos, accesorios }, t) {
-  await EquipoFoto.destroy({ where: { equipo_id: equipoId }, transaction: t });
-  await Accesorio.destroy({ where: { equipo_id: equipoId }, transaction: t });
+  await equipoFotoRepo.delete({ where: { equipo_id: equipoId }, transaction: t });
+  await accesorioRepo.delete({ where: { equipo_id: equipoId }, transaction: t });
   if (fotos.length) {
-    await EquipoFoto.bulkCreate(fotos.map((url, i) => ({ equipo_id: equipoId, url, orden: i + 1 })), { transaction: t });
+    await equipoFotoRepo.bulkCreate(fotos.map((url, i) => ({ equipo_id: equipoId, url, orden: i + 1 })), { transaction: t });
   }
   if (accesorios.length) {
-    await Accesorio.bulkCreate(accesorios.map((nombre) => ({ equipo_id: equipoId, nombre })), { transaction: t });
+    await accesorioRepo.bulkCreate(accesorios.map((nombre) => ({ equipo_id: equipoId, nombre })), { transaction: t });
   }
 }
 
 // datos = { nombre, marca, modelo, categoria, descripcion, fotos, accesorios }
 export async function crear(datos, { borrador, almacen, condiciones }, t) {
-  const e = await Equipo.create({
+  const e = await equipoRepo.create({
     nombre: datos.nombre,
     marca: datos.marca || null,
     modelo: datos.modelo || null,
@@ -100,7 +108,7 @@ export async function crear(datos, { borrador, almacen, condiciones }, t) {
 
 export async function actualizar(id, datos, { borrador }, t) {
   const n = deId(id);
-  await Equipo.update({
+  await equipoRepo.update({
     nombre: datos.nombre,
     marca: datos.marca || null,
     modelo: datos.modelo || null,
@@ -112,7 +120,7 @@ export async function actualizar(id, datos, { borrador }, t) {
 }
 
 export async function actualizarCondiciones(id, c) {
-  await Equipo.update({
+  await equipoRepo.update({
     duracion_maxima: c.duracionMaxima,
     requiere_autorizacion: c.requiereAutorizacion,
     admite_renovacion: c.admiteRenovacion,
@@ -123,5 +131,5 @@ export async function actualizarCondiciones(id, c) {
 // Borra el equipo y, en cascada (ver la migración), sus unidades, fotos,
 // accesorios e historial
 export async function eliminar(id, t) {
-  await Equipo.destroy({ where: { id: deId(id) }, transaction: t });
+  await equipoRepo.delete({ where: { id: deId(id) }, transaction: t });
 }

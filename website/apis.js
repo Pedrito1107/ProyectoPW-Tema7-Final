@@ -1,6 +1,9 @@
 // website/apis.js
 import sequelize, { dbConfigurada } from '../configs/database.js';
 import { Usuario, Equipo, Unidad, Prestamo } from '../admin/models/index.js';
+import RepositoryBase from '../admin/repositories/RepositoryBase.js';
+
+const conteos = [Usuario, Equipo, Unidad, Prestamo].map((m) => new RepositoryBase(m));
 
 // GET /api/v1/salud/db · comprueba la conexión con la base de datos (Supabase)
 // 200 conectada (con algunos conteos) · 200 sin configurar · 503 error
@@ -16,7 +19,7 @@ export async function estadoBaseDatos(req, res) {
   try {
     await sequelize.authenticate();
     const [usuarios, equipos, unidades, prestamos] = await Promise.all([
-      Usuario.count(), Equipo.count(), Unidad.count(), Prestamo.count()
+      ...conteos.map((repo) => repo.count())
     ]);
     return res.json({
       success: true,

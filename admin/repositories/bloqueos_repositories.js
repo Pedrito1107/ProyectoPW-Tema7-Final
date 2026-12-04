@@ -3,11 +3,15 @@
 // Formato del seed: { id: 'b1', usuarioId: 'u3', accion, motivo, detalle,
 //   fecha, encargado: 'Elena Rivas' }
 import { Bloqueo } from '../models/index.js';
+import RepositoryBase from './RepositoryBase.js';
 import { aId, deId, fechaHora } from '../../configs/ids.js';
+
+// Un repositorio base por cada modelo que se consulta o modifica aquí
+const bloqueoRepo = new RepositoryBase(Bloqueo);
 
 // `nombres` = { idEncargado: 'Elena Rivas' } (usuarios_repositories.nombresEncargados)
 export async function listar(usuarioId, nombres = {}) {
-  const filas = await Bloqueo.findAll({
+  const filas = await bloqueoRepo.findAll({
     where: { estudiante_id: deId(usuarioId) },
     order: [['fecha', 'DESC'], ['id', 'DESC']]
   });
@@ -24,7 +28,7 @@ export async function listar(usuarioId, nombres = {}) {
 
 // datos = { usuarioId, accion, motivo, detalle, fecha, encargadoId }
 export async function crear(datos, t) {
-  const b = await Bloqueo.create({
+  const b = await bloqueoRepo.create({
     estudiante_id: deId(datos.usuarioId),
     accion: datos.accion,
     motivo: datos.motivo,

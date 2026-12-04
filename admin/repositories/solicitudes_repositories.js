@@ -4,7 +4,13 @@
 //   equipoId: 'e8', fechaInicio, fechaFin, curso, motivo, estado,
 //   unidadId, unidad (código), motivoRechazo, fechaSolicitud }
 import { Solicitud, Unidad, Prestamo, Curso } from '../models/index.js';
+import RepositoryBase from './RepositoryBase.js';
 import { aId, deId, fechaHora } from '../../configs/ids.js';
+
+// Un repositorio base por cada modelo que se consulta o modifica aquí
+const cursoRepo = new RepositoryBase(Curso);
+const prestamoRepo = new RepositoryBase(Prestamo);
+const solicitudRepo = new RepositoryBase(Solicitud);
 
 const INCLUIR = [{ model: Unidad, as: 'unidad', attributes: ['codigo'] }];
 
@@ -33,19 +39,19 @@ export async function listar({ estudianteId, equipoId, estados } = {}) {
   if (estudianteId) where.estudiante_id = deId(estudianteId);
   if (equipoId) where.equipo_id = deId(equipoId);
   if (estados) where.estado = estados;
-  const filas = await Solicitud.findAll({ where, include: INCLUIR, order: [['fecha_solicitud', 'DESC']] });
+  const filas = await solicitudRepo.findAll({ where, include: INCLUIR, order: [['fecha_solicitud', 'DESC']] });
   return filas.map(aSolicitud);
 }
 
 export async function buscarPorCodigo(codigo, t) {
-  return aSolicitud(await Solicitud.findOne({ where: { codigo }, include: INCLUIR, transaction: t }));
+  return aSolicitud(await solicitudRepo.findOne({ where: { codigo }, include: INCLUIR, transaction: t }));
 }
 
 // Siguiente código libre: PRE-2026-0331 (mira solicitudes y préstamos)
 export async function siguienteCodigo(anio, t) {
   const [s, p] = await Promise.all([
-    Solicitud.findAll({ attributes: ['codigo'], transaction: t }),
-    Prestamo.findAll({ attributes: ['codigo'], transaction: t })
+    solicitudRepo.findAll({ attributes: ['codigo'], transaction: t }),
+    prestamoRepo.findAll({ attributes: ['codigo'], transaction: t })
   ]);
   const numeros = [...s, ...p]
     .map((x) => Number(String(x.codigo).split('-').pop()))
@@ -55,7 +61,7 @@ export async function siguienteCodigo(anio, t) {
 
 // datos = { codigo, estudianteId, equipoId, fechaInicio, fechaFin, curso, motivo, fechaSolicitud }
 export async function crear(datos, t) {
-  const s = await Solicitud.create({
+  const s = await solicitudRepo.create({
     codigo: datos.codigo,
     estudiante_id: deId(datos.estudianteId),
     equipo_id: deId(datos.equipoId),
@@ -75,17 +81,17 @@ export async function actualizar(codigo, cambios, t) {
   if (cambios.estado !== undefined) datos.estado = cambios.estado;
   if (cambios.unidadId !== undefined) datos.unidad_id = deId(cambios.unidadId);
   if (cambios.motivoRechazo !== undefined) datos.motivo_rechazo = cambios.motivoRechazo;
-  await Solicitud.update(datos, { where: { codigo }, transaction: t });
+  await solicitudRepo.update(datos, { where: { codigo }, transaction: t });
 }
 
 export async function idPorCodigo(codigo, t) {
-  const s = await Solicitud.findOne({ where: { codigo }, attributes: ['id'], transaction: t });
+  const s = await solicitudRepo.findOne({ where: { codigo }, attributes: ['id'], transaction: t });
   return s ? s.id : null;
 }
 
 // ---------- Cursos (formulario de solicitud) ----------
 
 export async function listarCursos() {
-  const filas = await Curso.findAll({ order: [['id', 'ASC']] });
+  const filas = await cursoRepo.findAll({ order: [['id', 'ASC']] });
   return filas.map((c) => ({ id: aId('c', c.id), nombre: c.nombre, docente: c.docente }));
 }

@@ -2,7 +2,7 @@
 // HU-7 · 7.1 Tablero de métricas
 // Préstamos del periodo, unidades disponibles, vencidos y en mantenimiento,
 // préstamos por mes y estado del inventario. Gráficos hechos con HTML/CSS.
-// Todo se calcula en metricsService a partir del seed.
+// Los datos vienen del API (GET /api/v1/metricas/tablero) vía metricsService.
 
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'

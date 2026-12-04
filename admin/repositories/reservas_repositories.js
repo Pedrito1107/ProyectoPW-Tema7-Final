@@ -6,7 +6,12 @@
 //   turno:   { id: 'w1', equipoId, usuarioId, desde, hasta, orden, estado,
 //              reservaId, motivoPausa }
 import { Reserva, ListaEspera, Solicitud, Prestamo } from '../models/index.js';
+import RepositoryBase from './RepositoryBase.js';
 import { aId, deId, fechaHora } from '../../configs/ids.js';
+
+// Un repositorio base por cada modelo que se consulta o modifica aquí
+const listaEsperaRepo = new RepositoryBase(ListaEspera);
+const reservaRepo = new RepositoryBase(Reserva);
 
 const INCLUIR = [
   { model: Solicitud, as: 'solicitud', attributes: ['codigo'] },
@@ -49,20 +54,20 @@ export async function listar({ usuarioId, equipoId } = {}, t) {
   const where = {};
   if (usuarioId) where.estudiante_id = deId(usuarioId);
   if (equipoId) where.equipo_id = deId(equipoId);
-  const filas = await Reserva.findAll({ where, include: INCLUIR, order: [['id', 'ASC']], transaction: t });
+  const filas = await reservaRepo.findAll({ where, include: INCLUIR, order: [['id', 'ASC']], transaction: t });
   return filas.map(aReserva);
 }
 
 export async function buscarPorId(id, t) {
   const n = deId(id);
   if (!n) return null;
-  const r = await Reserva.findByPk(n, { include: INCLUIR, transaction: t });
+  const r = await reservaRepo.findById(n, { include: INCLUIR, transaction: t });
   return r ? aReserva(r) : null;
 }
 
 // datos = { usuarioId, equipoId, desde, hasta, estado, motivo, curso, creadaEn }
 export async function crear(datos, t) {
-  const r = await Reserva.create({
+  const r = await reservaRepo.create({
     estudiante_id: deId(datos.usuarioId),
     equipo_id: deId(datos.equipoId),
     desde: datos.desde,
@@ -81,27 +86,27 @@ export async function actualizar(id, cambios, t) {
   if (cambios.estado !== undefined) datos.estado = cambios.estado;
   if (cambios.solicitudId !== undefined) datos.solicitud_id = cambios.solicitudId;
   if (cambios.creadaEn !== undefined) datos.creada_en = cambios.creadaEn;
-  await Reserva.update(datos, { where: { id: deId(id) }, transaction: t });
+  await reservaRepo.update(datos, { where: { id: deId(id) }, transaction: t });
 }
 
 // ---------- Lista de espera ----------
 
 export async function listarCola({ equipoId } = {}, t) {
   const where = equipoId ? { equipo_id: deId(equipoId) } : {};
-  const filas = await ListaEspera.findAll({ where, order: [['orden', 'ASC'], ['id', 'ASC']], transaction: t });
+  const filas = await listaEsperaRepo.findAll({ where, order: [['orden', 'ASC'], ['id', 'ASC']], transaction: t });
   return filas.map(aTurno);
 }
 
 export async function buscarTurno(id, t) {
   const n = deId(id);
   if (!n) return null;
-  const w = await ListaEspera.findByPk(n, { transaction: t });
+  const w = await listaEsperaRepo.findById(n, { transaction: t });
   return w ? aTurno(w) : null;
 }
 
 // datos = { equipoId, usuarioId, desde, hasta, orden, estado, reservaId }
 export async function agregarTurno(datos, t) {
-  const w = await ListaEspera.create({
+  const w = await listaEsperaRepo.create({
     equipo_id: deId(datos.equipoId),
     estudiante_id: deId(datos.usuarioId),
     desde: datos.desde,
@@ -115,11 +120,11 @@ export async function agregarTurno(datos, t) {
 
 // Quita el turno y vuelve a numerar desde 1 a los que quedan en esa cola
 export async function quitarTurno(id, t) {
-  const w = await ListaEspera.findByPk(deId(id), { transaction: t });
+  const w = await listaEsperaRepo.findById(deId(id), { transaction: t });
   if (!w) return;
   const equipoId = w.equipo_id;
   await w.destroy({ transaction: t });
-  const resto = await ListaEspera.findAll({
+  const resto = await listaEsperaRepo.findAll({
     where: { equipo_id: equipoId }, order: [['orden', 'ASC'], ['id', 'ASC']], transaction: t
   });
   for (const [i, x] of resto.entries()) {
@@ -128,13 +133,13 @@ export async function quitarTurno(id, t) {
 }
 
 export async function turnoDeReserva(reservaId, t) {
-  const w = await ListaEspera.findOne({ where: { reserva_id: deId(reservaId) }, transaction: t });
+  const w = await listaEsperaRepo.findOne({ where: { reserva_id: deId(reservaId) }, transaction: t });
   return w ? aTurno(w) : null;
 }
 
 // Estado de los turnos del estudiante (deuda <-> asignar) cuando cambia su deuda
 export async function actualizarEstadoTurnos(usuarioId, desde, hacia, t) {
-  await ListaEspera.update(
+  await listaEsperaRepo.update(
     { estado: hacia },
     { where: { estudiante_id: deId(usuarioId), estado: desde }, transaction: t }
   );

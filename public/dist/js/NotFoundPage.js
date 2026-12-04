@@ -10308,7 +10308,7 @@ const SIDEBAR = [
   {
     href: "/manager/usuarios",
     label: "Usuarios",
-    // HU-7: total de estudiantes del seed (lo calcula MetricsContext)
+    // HU-7: total de estudiantes (viene del API, lo guarda MetricsContext)
     count: (inv, met) => met ? met.totalEstudiantes ?? "—" : "—"
   }
 ];
