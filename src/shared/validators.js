@@ -54,6 +54,12 @@ export function isUrl(value) {
   }
 }
 
+// Foto de un equipo: una URL externa o una imagen guardada en el proyecto
+// (public/assets/img/equipos/e1.jpg se sirve como /assets/img/equipos/e1.jpg)
+export function isFotoUrl(value) {
+  return isUrl(value) || /^\/assets\/img\/[\w./-]+\.(jpe?g|png|webp)$/i.test(String(value))
+}
+
 // Validaciones de registro reutilizadas en el formulario y en el servicio
 export function validateStudentRegistration(data) {
   const errors = {}
@@ -92,8 +98,8 @@ export function validateEquipoData(data, borrador, { categorias, maxDescripcion 
   if (data.descripcion.length > maxDescripcion) {
     errors.descripcion = 'Máximo ' + maxDescripcion + ' caracteres.'
   }
-  if (data.fotos.some((f) => !isUrl(f))) {
-    errors.fotos = 'Cada fotografía debe ser una URL válida (http o https).'
+  if (data.fotos.some((f) => !isFotoUrl(f))) {
+    errors.fotos = 'Cada fotografía debe ser una URL válida (http o https) o una imagen del proyecto (/assets/img/…).'
   }
   const repetido = data.accesorios.find(
     (a, i) => data.accesorios.findIndex((b) => b.toLowerCase() === a.toLowerCase()) !== i

@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { StatusBadge, Spinner } from '../../components/ui.jsx'
+import { StatusBadge, Spinner, EquipmentPhoto } from '../../components/ui.jsx'
 import { NotFoundContent } from '../errors/NotFoundPage.jsx'
 import { condicionesTexto, dateOnly } from '../../shared/format.js'
 import { getDetalle } from '../../services/catalogService.js'
@@ -66,9 +66,7 @@ export default function EquipmentDetailPage() {
       <div className="ficha">
 
         {/* FOTOGRAFÍA DEL EQUIPO */}
-        <div className="photo photo-xl">
-          <span>fotografía principal 1:1</span>
-        </div>
+        <EquipmentPhoto equipo={e} size="xl" />
 
         {/* INFORMACIÓN DEL EQUIPO */}
         <div className="ficha-info">

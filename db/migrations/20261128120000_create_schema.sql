@@ -100,7 +100,7 @@ CREATE TABLE equipos (
 -- HU-2
 CREATE TABLE equipos_fotos (
     id SERIAL PRIMARY KEY,
-    url VARCHAR(255) NOT NULL CHECK (url ~ '^https?://'),
+    url VARCHAR(255) NOT NULL CHECK (url ~ '^(https?://|/assets/img/)'),
     orden INT NOT NULL DEFAULT 1 CHECK (orden >= 1),
     equipo_id INT NOT NULL REFERENCES equipos(id) ON DELETE CASCADE
 );

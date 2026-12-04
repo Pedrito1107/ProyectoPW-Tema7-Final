@@ -16,7 +16,18 @@ INSERT INTO equipos (id, nombre, marca, modelo, descripcion, duracion_maxima, re
   (10, 'Kit de sensores Raspberry Pi', 'Raspberry', 'Pi 4 Model B', 'Raspberry Pi 4 con kit de sensores de temperatura, humedad y movimiento.', 15, FALSE, TRUE, 10, FALSE, 3, 1),
   (11, 'Generador de funciones', 'GW Instek', 'AFG-2225', 'Generador de funciones arbitrarias de 2 canales y 25 MHz.', 7, FALSE, TRUE, 10, FALSE, 1, 1);
 
--- equipos_fotos: sin filas en el seed
+INSERT INTO equipos_fotos (equipo_id, url, orden) VALUES
+  (1, '/assets/img/equipos/e1.jpg', 1),
+  (2, '/assets/img/equipos/e2.jpg', 1),
+  (3, '/assets/img/equipos/e3.jpg', 1),
+  (4, '/assets/img/equipos/e4.jpg', 1),
+  (5, '/assets/img/equipos/e5.jpg', 1),
+  (6, '/assets/img/equipos/e6.jpg', 1),
+  (7, '/assets/img/equipos/e7.jpg', 1),
+  (8, '/assets/img/equipos/e8.jpg', 1),
+  (9, '/assets/img/equipos/e9.jpg', 1),
+  (10, '/assets/img/equipos/e10.jpg', 1),
+  (11, '/assets/img/equipos/e11.jpg', 1);
 
 INSERT INTO accesorios (equipo_id, nombre) VALUES
   (1, '2 sondas de medición'),

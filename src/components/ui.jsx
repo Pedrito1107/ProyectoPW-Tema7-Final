@@ -185,9 +185,15 @@ export function DueIndicator({ dias }) {
 
 export function EquipmentCard({ equipo, href }) {
   const libres = equipo.libres
+  // El catálogo trae `foto` (la principal); otras listas traen `fotos`
+  const foto = equipo.foto || equipo.fotos?.[0]
   return (
     <a href={href} className="eq-card">
-      <div className="photo eq-card-photo"><span>foto 1:1</span></div>
+      <div className="photo eq-card-photo">
+        {foto
+          ? <img src={foto} alt={equipo.nombre} loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none' }} />
+          : <span>foto 1:1</span>}
+      </div>
       <div className="eq-card-body">
         <strong className="eq-card-name">{equipo.nombre}</strong>
         <span className="cell-sub">{equipo.marca} · {equipo.modelo}</span>

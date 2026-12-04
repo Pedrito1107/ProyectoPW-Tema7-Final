@@ -290,7 +290,7 @@
       "modelo": "TBS1052B",
       "categoria": "Medición",
       "descripcion": "Osciloscopio digital de 2 canales y 50 MHz con pantalla a color. Para las prácticas de circuitos electrónicos y el laboratorio de señales.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e1.jpg"],
       "accesorios": [
         "2 sondas de medición",
         "Cable USB",
@@ -312,7 +312,7 @@
       "modelo": "EOS 90D",
       "categoria": "Audiovisual",
       "descripcion": "Cámara réflex digital de 32.5 MP con grabación 4K, para los proyectos de fotografía y video de los cursos de Comunicación e Ingeniería Industrial. Se entrega con lente 18-135 mm montado y batería cargada.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e2.jpg"],
       "accesorios": [
         "Estuche rígido",
         "Cargador",
@@ -336,7 +336,7 @@
       "modelo": "Mega 2560",
       "categoria": "Robótica",
       "descripcion": "Kit con placa Arduino Mega 2560, protoboard, sensores ultrasónicos, servomotores y cables. Para los cursos de proyecto integrador y sistemas embebidos.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e3.jpg"],
       "accesorios": [
         "Placa Mega 2560",
         "Protoboard",
@@ -359,7 +359,7 @@
       "modelo": "CTL-4100",
       "categoria": "Cómputo",
       "descripcion": "Tableta gráfica con lápiz sensible a la presión, para los cursos de dibujo digital y diseño.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e4.jpg"],
       "accesorios": [
         "Lápiz digital",
         "Cable USB",
@@ -381,7 +381,7 @@
       "modelo": "117",
       "categoria": "Medición",
       "descripcion": "Multímetro digital de verdadero valor eficaz con detección de voltaje sin contacto.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e5.jpg"],
       "accesorios": [
         "Puntas de prueba",
         "Funda protectora"
@@ -402,7 +402,7 @@
       "modelo": "LinkRunner AT 2000",
       "categoria": "Redes",
       "descripcion": "Verificador de cableado y certificación básica de enlaces Ethernet. Para las prácticas del curso de Redes y Comunicaciones.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e6.jpg"],
       "accesorios": [
         "Estuche rígido",
         "Cargador y cable de red",
@@ -424,7 +424,7 @@
       "modelo": "MT055",
       "categoria": "Audiovisual",
       "descripcion": "Trípode de aluminio con columna central orientable, para fotografía y video.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e7.jpg"],
       "accesorios": [
         "Rótula",
         "Funda"
@@ -445,7 +445,7 @@
       "modelo": "KA3005P",
       "categoria": "Laboratorio de física",
       "descripcion": "Fuente de alimentación DC programable de 30 V y 5 A.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e8.jpg"],
       "accesorios": [
         "Cable de poder",
         "Cables banana"
@@ -466,7 +466,7 @@
       "modelo": "Magician Lite",
       "categoria": "Robótica",
       "descripcion": "Brazo robótico educativo de 4 ejes con ventosa y pinza.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e9.jpg"],
       "accesorios": [
         "Ventosa",
         "Pinza",
@@ -488,7 +488,7 @@
       "modelo": "Pi 4 Model B",
       "categoria": "Robótica",
       "descripcion": "Raspberry Pi 4 con kit de sensores de temperatura, humedad y movimiento.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e10.jpg"],
       "accesorios": [
         "Fuente USB-C",
         "Tarjeta microSD",
@@ -510,7 +510,7 @@
       "modelo": "AFG-2225",
       "categoria": "Medición",
       "descripcion": "Generador de funciones arbitrarias de 2 canales y 25 MHz.",
-      "fotos": [],
+      "fotos": ["/assets/img/equipos/e11.jpg"],
       "accesorios": [
         "Cable BNC"
       ],

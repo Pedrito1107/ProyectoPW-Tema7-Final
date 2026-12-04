@@ -9756,6 +9756,9 @@ function isUrl(value) {
     return false;
   }
 }
+function isFotoUrl(value) {
+  return isUrl(value) || /^\/assets\/img\/[\w./-]+\.(jpe?g|png|webp)$/i.test(String(value));
+}
 function validateStudentRegistration(data) {
   const errors = {};
   if (isEmpty(data.nombres)) errors.nombres = "Ingresa tus nombres.";
@@ -9789,8 +9792,8 @@ function validateEquipoData(data, borrador, { categorias, maxDescripcion }) {
   if (data.descripcion.length > maxDescripcion) {
     errors.descripcion = "Máximo " + maxDescripcion + " caracteres.";
   }
-  if (data.fotos.some((f2) => !isUrl(f2))) {
-    errors.fotos = "Cada fotografía debe ser una URL válida (http o https).";
+  if (data.fotos.some((f2) => !isFotoUrl(f2))) {
+    errors.fotos = "Cada fotografía debe ser una URL válida (http o https) o una imagen del proyecto (/assets/img/…).";
   }
   const repetido = data.accesorios.find(
     (a, i) => data.accesorios.findIndex((b) => b.toLowerCase() === a.toLowerCase()) !== i
@@ -10576,9 +10579,13 @@ function DueIndicator({ dias }) {
   ] });
 }
 function EquipmentCard({ equipo, href }) {
+  var _a;
   const libres = equipo.libres;
+  const foto = equipo.foto || ((_a = equipo.fotos) == null ? void 0 : _a[0]);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href, className: "eq-card", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "photo eq-card-photo", children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "foto 1:1" }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "photo eq-card-photo", children: foto ? /* @__PURE__ */ jsxRuntimeExports.jsx("img", { src: foto, alt: equipo.nombre, loading: "lazy", onError: (e) => {
+      e.currentTarget.style.display = "none";
+    } }) : /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "foto 1:1" }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "eq-card-body", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("strong", { className: "eq-card-name", children: equipo.nombre }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "cell-sub", children: [

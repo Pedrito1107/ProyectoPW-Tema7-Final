@@ -1,4 +1,4 @@
-import { am as restriccion, D as apiGet, G as apiPost, H as seg, f as useParams, r as reactExports, j as jsxRuntimeExports, c as Spinner, N as NotFoundContent, s as dateOnly, K as FECHA_CORTE, L as Link, an as condicionesTexto, S as StatusBadge, g as useNavigate, F as Field, p as plural, y as money, ao as useLocation, R as RequestBadge, d as EmptyState, i as ConfirmDialog, m as Modal, h as useToast, b as useSearchParams, ap as DIAS_PARA_CONVERTIR, a1 as client, a2 as React, a3 as BrowserRouter, a4 as ToastProvider, a5 as Routes, a6 as Route, a7 as Navigate, aq as StudentLayout, ab as Outlet } from "./NotFoundPage.js";
+import { am as restriccion, D as apiGet, G as apiPost, H as seg, f as useParams, r as reactExports, j as jsxRuntimeExports, c as Spinner, N as NotFoundContent, s as dateOnly, K as FECHA_CORTE, L as Link, e as EquipmentPhoto, an as condicionesTexto, S as StatusBadge, g as useNavigate, F as Field, p as plural, y as money, ao as useLocation, R as RequestBadge, d as EmptyState, i as ConfirmDialog, m as Modal, h as useToast, b as useSearchParams, ap as DIAS_PARA_CONVERTIR, a1 as client, a2 as React, a3 as BrowserRouter, a4 as ToastProvider, a5 as Routes, a6 as Route, a7 as Navigate, aq as StudentLayout, ab as Outlet } from "./NotFoundPage.js";
 import { v as validarReserva, c as crearReserva, d as listarEquiposReservables, e as calendarioDe, f as diasDelRango, m as misReservas, g as cancelarReserva, h as convertirEnSolicitud, M as MyAccountPage, D as DeliveryReceiptPage } from "./reservationsService.js";
 import { g as getDetalle, a as getCursos, C as CatalogPage } from "./CatalogPage.js";
 function calcularDias(inicio, fin) {
@@ -48,7 +48,7 @@ function EquipmentDetailPage() {
       e.nombre
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ficha", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "photo photo-xl", children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "fotografía principal 1:1" }) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(EquipmentPhoto, { equipo: e, size: "xl" }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "ficha-info", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "page-title", children: e.nombre }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "page-subtitle", children: [
